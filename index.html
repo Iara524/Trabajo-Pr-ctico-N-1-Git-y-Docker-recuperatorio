@@ -6,23 +6,46 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <form onsubmit="enviarFormulario(event)">
-  <label>Nombre</label>
-  <input type="text" placeholder="Ingresá tu nombre" required>
+  <div class="form-container">
+    <h1>Contactanos</h1>
+    <form onsubmit="enviarFormulario(event)">
+      <label>Nombre</label>
+      <input type="text" placeholder="Ingresá tu nombre" required>
 
-  <label>Email</label>
-  <input type="email" placeholder="Ingresá tu email" required>
+      <label>Email</label>
+      <input type="email" placeholder="Ingresá tu email" required>
 
-  <label>Mensaje</label>
-  <textarea placeholder="Escribí tu mensaje" required></textarea>
+      <label>Asunto</label>
+      <select required>
+        <option value="" disabled selected>Elegí un motivo</option>
+        <option value="consulta">Consulta general</option>
+        <option value="soporte">Soporte</option>
+        <option value="otro">Otro</option>
+      </select>
 
-  <button type="submit">Enviar</button>
-</form>
-<script>
-  function enviarFormulario(event) {
-    event.preventDefault(); // evita que recargue la página
-    alert("Formulario enviado correctamente");
-  }
-</script>
+      <label>Mensaje</label>
+      <textarea id="mensaje" placeholder="Escribí tu mensaje" maxlength="300" required oninput="actualizarContador()"></textarea>
+      <p class="contador"><span id="contador">0</span>/300 caracteres</p>
+
+      <button type="submit">Enviar</button>
+      <p id="confirmacion" class="confirmacion">Formulario enviado correctamente ✅</p>
+    </form>
+  </div>
+
+  <script>
+    function enviarFormulario(event) {
+      event.preventDefault();
+      const confirmacion = document.getElementById('confirmacion');
+      confirmacion.classList.add('visible');
+      event.target.reset();
+      document.getElementById('contador').textContent = '0';
+      setTimeout(() => confirmacion.classList.remove('visible'), 3000);
+    }
+
+    function actualizarContador() {
+      const texto = document.getElementById('mensaje').value;
+      document.getElementById('contador').textContent = texto.length;
+    }
+  </script>
 </body>
 </html>
